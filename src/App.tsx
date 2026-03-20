@@ -3,6 +3,7 @@ import SearchBar from './components/SearchBar'
 import Spinner from './components/Spinner';
 import MovieCard from './components/MovieCard';
 import { useDebounce } from 'react-use';
+import { Client } from 'appwrite';
 
 type Movie = {
   id: number;
@@ -33,36 +34,36 @@ const App = () => {
     }
   }
 
-    const fetchMovies = async (query = '') => {
-      setIsLoading(true);
-      setErrorMessage('');
-      try {
-        const endpoint = query ?
-          `${API_BASE_URL}/search/movie?query=${encodeURIComponent(query)}` :
-          `${API_BASE_URL}/discover/movie?sort_by=popularity.desc`
-          ;
+  const fetchMovies = async (query = '') => {
+    setIsLoading(true);
+    setErrorMessage('');
+    try {
+      const endpoint = query ?
+        `${API_BASE_URL}/search/movie?query=${encodeURIComponent(query)}` :
+        `${API_BASE_URL}/discover/movie?sort_by=popularity.desc`
+        ;
 
-        const response = await fetch(endpoint, API_OPTIONS);
+      const response = await fetch(endpoint, API_OPTIONS);
 
-        if (!response.ok) {
-          throw new Error(`Videos could not be fetched. Try again later.`)
-        }
-
-        const data = await response.json();
-
-        setMovies(data.results);
-
-      } catch (error) {
-        console.error(`Error fetching movies: ${error}`);
-        setErrorMessage('Error fetching movies. Please try again later.');
-      } finally {
-        setIsLoading(false);
+      if (!response.ok) {
+        throw new Error(`Videos could not be fetched. Try again later.`)
       }
-    }
 
-    useEffect(() => {
-      fetchMovies(search);
-    }, [search])
+      const data = await response.json();
+
+      setMovies(data.results);
+
+    } catch (error) {
+      console.error(`Error fetching movies: ${error}`);
+      setErrorMessage('Error fetching movies. Please try again later.');
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchMovies(debouncedSearchTerm);
+  }, [debouncedSearchTerm])
 
   return (
     <main>
