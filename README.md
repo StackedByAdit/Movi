@@ -1,73 +1,93 @@
-# React + TypeScript + Vite
+🎬 Movi — Modern Movie Discovery Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Movi is a high-performance frontend application that enables users to explore, search, and discover movies in real time using live API data. A sleek and responsive movie discovery web application built using modern React practices. It allows users to explore trending movies, search for titles in real-time, and experience a smooth, dynamic UI powered by live API data.
 
-Currently, two official plugins are available:
+Built with a focus on performance optimization, clean UI/UX, and efficient data fetching, Movi demonstrates production-level frontend engineering skills.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+ Features
+ Real-time movie search with debouncing (optimized API usage)
+ Trending & popular movies section
+ Fast and responsive UI (Vite-powered)
+ Clean, modern design using TailwindCSS
+ Dynamic data fetching from TMDB API
+ Fully responsive layout across devices
+ Efficient state management using React Hooks
 
-## React Compiler
+ Tech Stack
+Frontend
+React (Functional Components + Hooks)
+TypeScript (if used — remove if not)
+TailwindCSS
+Vite
+API
+TMDB (The Movie Database API)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+ System Design
 
-## Expanding the ESLint configuration
+Movi follows a component-driven architecture focused on reusability and performance.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Debounced search to reduce unnecessary API calls
+Separation of concerns via reusable components
+Efficient rendering using React Hooks (useState, useEffect)
+Optimized API interaction and error handling
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+🔄 Application Flow
+User opens the app
+Trending movies are fetched and displayed
+User searches for a movie
+Input is debounced to prevent excessive API calls
+Filtered results are fetched and rendered dynamically
+UI updates instantly with new data
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+📦 Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+# Clone repository
+git clone https://github.com/yourusername/movi.git
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+# Install dependencies
+npm install
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# Start development server
+npm run dev
+🌐 Environment Variables
+VITE_TMDB_API_KEY=your_api_key
+📁 Project Structure
+movi/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── hooks/
+│   ├── utils/
+│   └── assets/
+│
+├── public/
+├── README.md
+└── package.json
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+📊 Future Enhancements
+ User authentication (watchlist & favorites)
+ Personalized recommendations
+ Movie ratings & reviews system
+ Trailer previews integration
+ Multi-language support
+
+📸 Demo
+
+Out Soon
+
+🧠 Key Learnings
+
+Implementing debouncing for performance optimization
+Handling asynchronous API calls efficiently
+Designing responsive and user-friendly interfaces
+Structuring scalable React applications
+Managing state and side effects effectively
+
+🌐 Live Demo
+
+(Add deployed link — Vercel / Netlify)
+
+🧑‍💻 Author
+
+Aditya Gupta
